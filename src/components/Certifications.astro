@@ -1,0 +1,42 @@
+---
+import { certifications } from "../data/certifications";
+---
+
+<section class="py-16 md:py-20 bg-secondary rounded-b-lg">
+    <div class="container mx-auto px-6">
+        <h2
+            class="text-3xl md:text-4xl font-bold text-center text-content mb-12"
+        >
+            Industry Certifications
+        </h2>
+        <div
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto"
+        >
+            {
+                certifications.map((cert) => (
+                    <a
+                        href={cert.certUrl}
+                        class="bg-surface p-6 rounded-lg border border-muted text-center transform transition-all duration-300 hover:shadow-lg hover:border-primary/50 hover:-translate-y-1"
+                    >
+                        <div class="flex justify-center mb-4">
+                            <img
+                                src={cert.logoUrl}
+                                alt={`${cert.issuer} logo`}
+                                class="h-22 w-auto"
+                            />
+                        </div>
+                        <p class="text-xl font-bold text-primary">
+                            {cert.acronym}
+                        </p>
+                        <h3 class="mt-2 font-semibold text-content">
+                            {cert.name}
+                        </h3>
+                        <p class="mt-1 text-sm text-tertiary">
+                            Issued by {cert.issuer}
+                        </p>
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+
+const featuredProjects = projects.slice(0, 3);
+---
+
+<section class="py-15 px-15 bg-primary/5 rounded-lg">
+    <div class="container mx-auto px-6">
+        <h2
+            class="text-3xl md:text-4xl font-bold text-center text-content mb-16"
+        >
+            Featured <span class="text-primary">Projects</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProjects.map((p) => <ProjectCard project={p} />)}
+        </div>
+        <div class="text-center mt-12">
+            <a
+                href="/portfolio"
+                class="inline-block bg-surface text-primary font-bold py-3 px-8 rounded-full hover:bg-accent hover:text-background transition duration-300 ease-in-out transform hover:scale-105"
+            >
+                See All Projects
+            </a>
+        </div>
+    </div>
+</section>

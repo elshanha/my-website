@@ -1,0 +1,68 @@
+---
+import type { MarkdownInstance } from "astro";
+
+interface Props {
+  post: MarkdownInstance<{
+    title: string;
+    description: string;
+    pubDate: string;
+    image: { url: string; alt: string };
+    author: string;
+    tags: string[];
+    readingTime: string;
+  }>;
+}
+const { post } = Astro.props;
+
+// Format the date to match the new design (e.g., 14.Sept.2025)
+const formattedDate = new Date(post.frontmatter.pubDate).toLocaleDateString(
+  "en-GB",
+  {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  },
+);
+---
+
+<a
+  href={post.url}
+  class="flex flex-col sm:flex-row bg-surface rounded-lg border border-muted shadow-md hover:shadow-xl hover:border-primary/50 transition-all duration-300 group overflow-hidden"
+>
+  <div class="w-full sm:w-48 flex-shrink-0">
+    <img
+      src={post.frontmatter.image.url}
+      alt={post.frontmatter.image.alt}
+      class="w-full h-40 sm:h-full object-cover"
+    />
+  </div>
+
+  <div class="flex flex-col flex-1 p-6">
+    <h2
+      class="text-2xl font-bold text-primary group-hover:opacity-80 transition-opacity"
+    >
+      {post.frontmatter.title}
+    </h2>
+
+    <p class="mt-2 text-tertiary text-base line-clamp-2 h-12">
+      {post.frontmatter.description}
+    </p>
+
+    <p class="mt-4 text-primary font-semibold text-sm">Read More >></p>
+
+    <div
+      class="mt-auto pt-4 flex items-center flex-wrap gap-x-2 gap-y-2 text-xs text-tertiary"
+    >
+      {
+        post.frontmatter.tags.map((tag) => (
+          <span class="bg-muted text-accent font-medium px-2.5 py-1 rounded-full">
+            {tag}
+          </span>
+        ))
+      }
+
+      <span>Date: {formattedDate}</span>
+      <span>{post.frontmatter.readingTime}</span>
+    </div>
+  </div>
+</a>

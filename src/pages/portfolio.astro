@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects"; // Import all projects
+---
+
+<BaseLayout pageTitle="My Portfolio">
+  <section class="py-16 md:py-20">
+    <div class="container mx-auto px-6">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-content leading-tight">
+          My Work & Projects
+        </h1>
+        <p class="mt-4 text-lg text-tertiary max-w-2xl mx-auto">
+          Here is a collection of my projects, ranging from mobile applications
+          and data analysis to full-stack web development.
+        </p>
+      </div>
+
+      <!-- The responsive grid for all projects -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

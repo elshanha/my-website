@@ -1,0 +1,39 @@
+---
+import BlogPostPreviewCard from "./BlogPostPreviewCard.astro";
+const allPosts = Object.values(
+    import.meta.glob("../pages/blog/*.md", { eager: true }),
+);
+
+const sortedPosts = allPosts.sort(
+    (a: any, b: any) =>
+        new Date(b.frontmatter.pubDate).valueOf() -
+        new Date(a.frontmatter.pubDate).valueOf(),
+);
+
+const latestPosts = sortedPosts.slice(0, 2);
+---
+
+<section class="py-15 px-15 bg-primary/5 rounded-lg">
+    <div class="container mx-auto px-6">
+        <h2
+            class="text-3xl md:text-4xl font-bold text-center text-content mb-12"
+        >
+            Latest From The <span class="text-primary">Blog</span>
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {
+                latestPosts.map((post: any) => (
+                    <BlogPostPreviewCard post={post} />
+                ))
+            }
+        </div>
+        <div class="text-center mt-12">
+            <a
+                href="/blog"
+                class="inline-block bg-surface text-primary font-bold py-3 px-8 rounded-full hover:bg-accent hover:text-background transition duration-300 ease-in-out transform hover:scale-105"
+            >
+                See All Posts
+            </a>
+        </div>
+    </div>
+</section>

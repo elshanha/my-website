@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-background: #f3f4f6;
+    /* Light gray background, softer than pure white */
+    --color-primary: #2563eb;
+    /* Minimal blue */
+    --color-accent: #4b5563;
+    /* Darker neutral gray */
+    --color-secondary: #e2e8f0;
+    /* Cool soft gray */
+    --color-surface: #ffffff;
+    /* Cards and surfaces */
+
+    --color-muted: #d1d5db;
+    /* Subtle border gray */
+    --color-tertiary: #6b7280;
+    /* Medium gray for meta text */
+    --color-content: #1f2937;
+    /* Dark gray text (easier than full black) */
+
+    --color-input-bg: #f3f4f6;
+    /* Light mode input background */
+    --color-gradient-from: #3b82f6;
+    /* blue-500 */
+    --color-gradient-to: #60a5fa;
+    /* blue-400 */
+}
+
+.dark {
+    --color-background: #0f172a;
+    --color-primary: #3b82f6;
+    /* Bright but soft blue */
+    --color-accent: #9ca3af;
+    /* Neutral gray */
+    --color-secondary: #1e293b;
+    /* Subtle dark gray */
+    --color-surface: #1f2937;
+    /* Card background */
+
+    --color-muted: #374151;
+    /* Muted gray */
+    --color-tertiary: #6b7280;
+    /* Softer gray */
+    --color-content: #f9fafb;
+    /* Near white */
+
+    --color-background: #111827;
+    /* A darker, richer black like the image */
+    --color-input-bg: #1e293b;
+    /* The specific dark input background */
+    --color-gradient-from: #3b82f6;
+    --color-gradient-to: #93c5fd;
+    /* A lighter blue for the bottom of the gradient */
+}
+
+.form-input {
+    @apply w-full bg-input-bg border border-muted rounded-lg p-3 text-content focus:border-primary focus:ring-2 focus:ring-primary/50 transition;
+}

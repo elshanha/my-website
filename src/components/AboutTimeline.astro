@@ -1,0 +1,33 @@
+---
+import type { TimelineItem } from '../data/timeline';
+
+interface Props {
+  title: string;
+  items: TimelineItem[];
+}
+
+const { title, items } = Astro.props;
+---
+<section class="py-16 md:py-20">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl md:text-4xl font-bold text-center text-content mb-16">
+      {title}
+    </h2>
+    <div class="relative max-w-2xl mx-auto">
+      <div class="absolute left-3 top-0 h-full w-0.5 bg-muted"></div>
+      
+      <div class="space-y-12">
+        {items.map(item => (
+          <div class="relative pl-10">
+            <!-- The dot on the timeline -->
+            <div class="absolute left-0 top-0 w-6 h-6 bg-primary rounded-full border-4 border-background"></div>
+            <p class="text-sm text-tertiary mb-1">{item.date}</p>
+            <h3 class="text-xl font-bold text-content">{item.title}</h3>
+            <h4 class="text-md text-accent font-semibold">{item.subtitle}</h4>
+            <p class="mt-2 text-tertiary">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

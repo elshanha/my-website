@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactInfo from "../components/ContactInfo.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout pageTitle="Contact Me">
+    <div class="bg-background py-16 md:py-20">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <ContactInfo />
+                <ContactForm />
+            </div>
+        </div>
+    </div>
+</BaseLayout>

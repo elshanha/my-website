@@ -1,0 +1,134 @@
+---
+import DarkModeToggle from "./DarkModeToggle.astro";
+const { currentPage } = Astro.props;
+
+const navLinks = [
+    { href: "/blog", text: "Blog" },
+    { href: "/portfolio", text: "Portfolio" },
+    { href: "/about", text: "About" },
+    { href: "/contact", text: "Contact" },
+];
+---
+
+<header
+    class="bg-background/80 backdrop-blur-lg sticky top-0 z-50 border-b border-muted"
+>
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a
+            href="/"
+            class="flex items-center text-2xl font-bold text-content hover:text-accent transition"
+        >
+            <div class="bg-primary size-6 mr-3 rounded-md"></div>
+            <p>Elshan Huseynov</p>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-6">
+            <ul class="flex space-x-6">
+                {
+                    navLinks.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class:list={[
+                                    "text-lg text-accent font-semibold hover:text-primary transition",
+                                    {
+                                        "text-primary font-bold":
+                                            currentPage === link.href,
+                                    },
+                                ]}
+                            >
+                                {link.text}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+            <DarkModeToggle />
+        </div>
+
+        <div class="md:hidden flex items-center">
+            <button
+                id="menu-toggle"
+                class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
+                aria-label="Toggle menu"
+                aria-expanded="false"
+            >
+                <svg
+                    id="hamburger-icon"
+                    class="w-6 h-6 text-content"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    ><path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 6h16M4 12h16m-7 6h7"></path></svg
+                >
+                <svg
+                    id="close-icon"
+                    class="w-6 h-6 text-content hidden"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    ><path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"></path></svg
+                >
+            </button>
+        </div>
+    </nav>
+
+    <div
+        id="mobile-menu"
+        class="hidden md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-lg shadow-md"
+    >
+        <div class="container mx-auto px-6 py-8">
+            <ul class="flex flex-col items-center space-y-6">
+                {
+                    navLinks.map((link) => (
+                        <li>
+                            <a
+                                href={link.href}
+                                class:list={[
+                                    "text-2xl text-accent hover:text-primary transition",
+                                    {
+                                        "text-primary font-bold":
+                                            currentPage === link.href,
+                                    },
+                                ]}
+                            >
+                                {link.text}
+                            </a>
+                        </li>
+                    ))
+                }
+                <li class="pt-4">
+                    <DarkModeToggle />
+                </li>
+            </ul>
+        </div>
+    </div>
+</header>
+
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const hamburgerIcon = document.getElementById("hamburger-icon");
+    const closeIcon = document.getElementById("close-icon");
+
+    if (menuToggle && mobileMenu && hamburgerIcon && closeIcon) {
+        menuToggle.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+            hamburgerIcon.classList.toggle("hidden");
+            closeIcon.classList.toggle("hidden");
+            const isExpanded =
+                menuToggle.getAttribute("aria-expanded") === "true";
+            menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+        });
+    }
+</script>
