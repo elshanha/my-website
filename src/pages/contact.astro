@@ -1,16 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactInfo from "../components/ContactInfo.astro";
-import ContactForm from "../components/ContactForm.astro";
 ---
 
 <BaseLayout pageTitle="Contact Me">
-    <div class="bg-background py-16 md:py-20">
-        <div class="container mx-auto px-6 max-w-6xl">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+    <section class="py-16 md:py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold text-content">
+                    Let's Connect
+                </h1>
+                <p class="mt-4 text-lg text-tertiary">
+                    I'm always open to discussing new projects, creative ideas,
+                    or opportunities to be part of your vision. The best way to
+                    reach me is through email or my professional networks below.
+                </p>
+            </div>
+            <div class="mt-12">
                 <ContactInfo />
-                <ContactForm />
             </div>
         </div>
-    </div>
+    </section>
 </BaseLayout>

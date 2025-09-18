@@ -21,7 +21,7 @@ export const projects: Project[] = [
     {
         title: 'Personal Website',
         description: 'The very website you are on now, built with Astro and Tailwind CSS.',
-        link: '/',
+        link: 'https://github.com/elshanha/my-website',
         tags: ['Astro', 'Tailwind CSS', 'Web Dev'],
     },
 ];

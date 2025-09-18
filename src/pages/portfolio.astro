@@ -16,8 +16,6 @@ import { projects } from "../data/projects"; // Import all projects
           and data analysis to full-stack web development.
         </p>
       </div>
-
-      <!-- The responsive grid for all projects -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
