@@ -1,14 +1,17 @@
 ---
 layout: ../../layouts/BlogPostLayout.astro
-title: "Chat GPT-4o"
+
+title: "ChatGPT-4o"
 pubDate: 2025-09-14
-description: "New Model: Chat GPT-4o"
+description: "A look at OpenAI's GPT-4o model and what makes it interesting."
 author: "Elshan"
 image:
-    url: '/images/ai.jpg'
-    alt: 'A placeholder image'
-tags: ["ai", "chatgpt"]
-readingTime: "3 Min Read"
+    url: "/images/ai.jpg"
+    alt: "Abstract artificial intelligence illustration"
+tags:
+    - ai
+    - chatgpt
+readingTime: "3 min read"
 ---
 Yeni **“GPT-4o”** tanıdılıb və bu, **“OpenAI”ın** dediyi üzrə ən yeni və inkişafetmiş ChatGPT modelidir. İstifadə olunmuş “o” hərfi əsli Latınca olan “omni(s)” sözündən götürülmüşdür və “hamısı, bütün” mənasına gəlir. 
 

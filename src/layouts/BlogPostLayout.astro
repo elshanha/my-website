@@ -1,19 +1,97 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+    frontmatter: {
+        title: string;
+        description?: string;
+        pubDate: string;
+        author?: string;
+        tags?: string[];
+        readingTime?: string;
+    };
+}
+
 const { frontmatter } = Astro.props;
+
+const formattedDate = new Date(frontmatter.pubDate).toLocaleDateString(
+    "en-GB",
+    {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+    },
+);
 ---
 
-<BaseLayout pageTitle={frontmatter.title}>
+<BaseLayout
+    pageTitle={frontmatter.title}
+    description={frontmatter.description}
+>
     <article>
-        <div class="prose prose-lg dark:prose-invert mx-auto">
-            <h1 class="text-4xl font-bold mb-2">{frontmatter.title}</h1>
-            <p class="text-gray-500 dark:text-gray-400">
-                Posted on: {new Date(frontmatter.pubDate).toLocaleDateString()}
-            </p>
+        <!-- Article header -->
+        <header
+            class="container mx-auto max-w-4xl px-6 py-20 sm:py-24 lg:py-28"
+        >
+            <div class="max-w-3xl">
+                <div class="flex flex-wrap items-center gap-3">
+                    {
+                        frontmatter.tags?.map((tag) => (
+                            <span class="rounded-full border border-muted/60 bg-surface/[0.25] px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-wide text-tertiary">
+                                {tag}
+                            </span>
+                        ))
+                    }
+                </div>
 
-            <div class="mt-8">
+                <h1
+                    class="mt-7 text-4xl font-bold leading-[1.05] tracking-[-0.045em] text-content sm:text-5xl md:text-6xl"
+                >
+                    {frontmatter.title}
+                </h1>
+
+                {
+                    frontmatter.description && (
+                        <p class="mt-6 max-w-2xl text-lg leading-8 text-accent">
+                            {frontmatter.description}
+                        </p>
+                    )
+                }
+
+                <div
+                    class="mt-8 flex flex-wrap items-center gap-3 text-sm text-tertiary"
+                >
+                    <time datetime={frontmatter.pubDate}>
+                        {formattedDate}
+                    </time>
+
+                    {
+                        frontmatter.author && (
+                            <>
+                                <span aria-hidden="true">·</span>
+                                <span>By {frontmatter.author}</span>
+                            </>
+                        )
+                    }
+
+                    {
+                        frontmatter.readingTime && (
+                            <>
+                                <span aria-hidden="true">·</span>
+                                <span>{frontmatter.readingTime}</span>
+                            </>
+                        )
+                    }
+                </div>
+            </div>
+        </header>
+
+        <!-- Article body -->
+        <div class="container mx-auto max-w-4xl px-6 pb-24 sm:pb-28 lg:pb-32">
+            <div
+                class="prose prose-lg max-w-3xl text-content prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-content prose-p:text-accent prose-p:leading-8 prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-content prose-code:text-primary prose-li:text-accent prose-blockquote:border-primary prose-blockquote:text-accent dark:prose-invert"
+            >
                 <slot />
-                <!-- The Markdown content goes here -->
             </div>
         </div>
     </article>

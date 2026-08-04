@@ -1,22 +1,52 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { projects } from "../data/projects"; // Import all projects
+import { projects } from "../data/projects";
 ---
 
-<BaseLayout pageTitle="My Portfolio">
-  <section class="py-16 md:py-20">
-    <div class="container mx-auto px-6">
-      <div class="text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-content leading-tight">
-          My Work & Projects
+<BaseLayout
+  pageTitle="Portfolio"
+  description="A collection of projects by Elshan Huseynov, spanning Android development, data engineering, machine learning, and web development."
+>
+  <section
+    class="relative isolate overflow-hidden bg-background"
+    aria-labelledby="portfolio-heading"
+  >
+    <!-- Ambient background -->
+    <div
+      class="pointer-events-none absolute -left-64 -top-64 -z-10 size-[600px] rounded-full bg-primary/[0.035] blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="container mx-auto px-6 py-16">
+      <!-- Header -->
+      <div class="mx-auto max-w-3xl text-center">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
+        >
+          Portfolio
+        </p>
+
+        <h1
+          id="portfolio-heading"
+          class="mt-5 text-4xl font-bold leading-tight tracking-[-0.04em] text-content sm:text-5xl md:text-6xl"
+        >
+          My Work &amp; Projects.
         </h1>
-        <p class="mt-4 text-lg text-tertiary max-w-2xl mx-auto">
-          Here is a collection of my projects, ranging from mobile applications
-          and data analysis to full-stack web development.
+
+        <p
+          class="mx-auto mt-6 max-w-2xl text-base leading-8 text-accent sm:text-lg"
+        >
+          A collection of projects spanning mobile development, data
+          engineering, and web development.
         </p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+
+      <!-- Projects -->
+      <div
+        class="mx-auto mt-16 grid max-w-6xl gap-4 md:grid-cols-2 lg:grid-cols-3"
+      >
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
     </div>

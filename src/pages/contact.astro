@@ -3,22 +3,60 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactInfo from "../components/ContactInfo.astro";
 ---
 
-<BaseLayout pageTitle="Contact Me">
-    <section class="py-16 md:py-20">
-        <div class="container mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto">
-                <h1 class="text-4xl md:text-5xl font-bold text-content">
-                    Let's Connect
+<BaseLayout
+    pageTitle="Contact"
+    description="Get in touch with Elshan Huseynov via email, GitHub, or LinkedIn."
+>
+    <section
+        class="relative isolate overflow-hidden bg-background"
+        aria-labelledby="contact-heading"
+    >
+        <!-- Ambient background -->
+        <div
+            class="pointer-events-none absolute -right-64 -top-64 -z-10 size-[600px] rounded-full bg-primary/[0.035] blur-3xl"
+            aria-hidden="true"
+        >
+        </div>
+
+        <div class="container mx-auto px-6 py-20 sm:py-24 lg:py-32">
+            <div class="mx-auto max-w-3xl text-center">
+                <p
+                    class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
+                >
+                    Contact
+                </p>
+
+                <h1
+                    id="contact-heading"
+                    class="mt-5 text-4xl font-bold tracking-[-0.04em] text-content sm:text-5xl md:text-6xl"
+                >
+                    Let's Connect.
                 </h1>
-                <p class="mt-4 text-lg text-tertiary">
+
+                <p
+                    class="mx-auto mt-6 max-w-2xl text-base leading-8 text-accent sm:text-lg"
+                >
                     I'm always open to discussing new projects, creative ideas,
-                    or opportunities to be part of your vision. The best way to
-                    reach me is through email or my professional networks below.
+                    or opportunities to build something meaningful together.
                 </p>
             </div>
-            <div class="mt-12">
+
+            <div class="mx-auto mt-14 max-w-4xl">
                 <ContactInfo />
             </div>
+
+            <!-- <div class="mx-auto mt-16 max-w-xl text-center">
+                <span class="text-xs uppercase tracking-[0.25em] text-tertiary">
+                    Prefer email?
+                </span>
+
+                <a
+                    href="mailto:elshanhuseyn.dev@gmail.com"
+                    class="mt-3 block text-sm font-medium text-content transition hover:text-primary sm:text-base"
+                >
+                    elshanhuseyn.dev@gmail.com
+                </a>
+            </div> -->
         </div>
     </section>
 </BaseLayout>

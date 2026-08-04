@@ -1,33 +1,66 @@
 ---
-import type { TimelineItem } from '../data/timeline';
+import type { TimelineItem } from "../data/timeline";
 
 interface Props {
-  title: string;
-  items: TimelineItem[];
+    title: string;
+    items: TimelineItem[];
 }
 
 const { title, items } = Astro.props;
 ---
-<section class="py-16 md:py-20">
-  <div class="container mx-auto px-6">
-    <h2 class="text-3xl md:text-4xl font-bold text-center text-content mb-16">
-      {title}
-    </h2>
-    <div class="relative max-w-2xl mx-auto">
-      <div class="absolute left-3 top-0 h-full w-0.5 bg-muted"></div>
-      
-      <div class="space-y-12">
-        {items.map(item => (
-          <div class="relative pl-10">
-            <!-- The dot on the timeline -->
-            <div class="absolute left-0 top-0 w-6 h-6 bg-primary rounded-full border-4 border-background"></div>
-            <p class="text-sm text-tertiary mb-1">{item.date}</p>
-            <h3 class="text-xl font-bold text-content">{item.title}</h3>
-            <h4 class="text-md text-accent font-semibold">{item.subtitle}</h4>
-            <p class="mt-2 text-tertiary">{item.description}</p>
-          </div>
-        ))}
-      </div>
+
+<section
+    class="border-t border-muted/60"
+    aria-labelledby={`timeline-${title.toLowerCase().replace(/\s+/g, "-")}`}
+>
+    <div class="container mx-auto px-6 py-20 sm:py-24 lg:py-28">
+        <div class="mx-auto max-w-3xl">
+            <h2
+                id={`timeline-${title.toLowerCase().replace(/\s+/g, "-")}`}
+                class="text-center text-3xl font-bold tracking-tight text-content sm:text-4xl"
+            >
+                {title}
+            </h2>
+
+            <div class="relative mt-14">
+                <!-- Timeline line -->
+                <div
+                    class="absolute bottom-2 left-[7px] top-2 w-px bg-muted"
+                    aria-hidden="true"
+                ></div>
+
+                <div class="space-y-10">
+                    {
+                        items.map((item) => (
+                            <article class="relative pl-10">
+                                <!-- Timeline dot -->
+                                <div
+                                    class="absolute left-0 top-1.5 size-[15px] rounded-full border-4 border-background bg-primary"
+                                    aria-hidden="true"
+                                ></div>
+
+                                <div class="rounded-xl border border-muted/60 bg-surface/[0.18] p-6 transition duration-300 hover:border-primary/20">
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+                                        {item.date}
+                                    </p>
+
+                                    <h3 class="mt-2 text-lg font-semibold text-content">
+                                        {item.title}
+                                    </h3>
+
+                                    <p class="mt-1 text-sm font-medium text-accent">
+                                        {item.subtitle}
+                                    </p>
+
+                                    <p class="mt-4 text-sm leading-7 text-tertiary">
+                                        {item.description}
+                                    </p>
+                                </div>
+                            </article>
+                        ))
+                    }
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
 </section>

@@ -2,48 +2,76 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+
+interface Props {
+    pageTitle?: string;
+    description?: string;
+}
+
+const {
+    pageTitle = "Elshan Huseynov",
+    description = "Elshan Huseynov — programmer, developer, and analyst building software and exploring technology.",
+} = Astro.props;
+
+const fullTitle =
+    pageTitle === "Elshan Huseynov"
+        ? pageTitle
+        : `${pageTitle} | Elshan Huseynov`;
 ---
 
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Elshan Huseynov</title>
-        <script is:inline>
-            const theme = (() => {
-                if (
-                    typeof localStorage !== "undefined" &&
-                    localStorage.getItem("color-theme")
-                ) {
-                    return localStorage.getItem("color-theme");
-                }
-                if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-                    return "dark";
-                }
-                return "light";
-            })();
 
-            if (theme === "dark") {
-                document.documentElement.classList.add("dark");
-            } else {
-                document.documentElement.classList.remove("dark");
-            }
-        </script>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>{fullTitle}</title>
+
+        <meta name="description" content={description} />
+
+        <meta name="author" content="Elshan Huseynov" />
+
+        <meta name="theme-color" content="#f3f4f6" />
+
         <link rel="icon" type="image/png" href="/images/favicon.png" />
+
+        <!-- Prevent dark-mode flash during initial page load -->
+        <script is:inline>
+            (() => {
+                const storedTheme = localStorage.getItem("color-theme");
+
+                const prefersDark = window.matchMedia(
+                    "(prefers-color-scheme: dark)",
+                ).matches;
+
+                const theme =
+                    storedTheme === "dark" || (!storedTheme && prefersDark)
+                        ? "dark"
+                        : "light";
+
+                document.documentElement.classList.toggle(
+                    "dark",
+                    theme === "dark",
+                );
+            })();
+        </script>
+
+        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
     </head>
+
     <body
-        class="bg-background text-content flex flex-col min-h-screen font-sans"
+        class="flex min-h-screen flex-col bg-background font-sans text-content antialiased"
     >
         <Header currentPage={Astro.url.pathname} />
 
-        <main class="container mx-auto px-6 py-8">
+        <main class="flex-1">
             <slot />
         </main>
 

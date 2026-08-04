@@ -6,30 +6,65 @@ const groupedSkills = skills.reduce(
         if (!acc[skill.category]) {
             acc[skill.category] = [];
         }
+
         acc[skill.category].push(skill);
+
         return acc;
     },
     {} as Record<Skill["category"], Skill[]>,
 );
+
+const categoryOrder: Skill["category"][] = [
+    "Languages",
+    "Frameworks",
+    "Tools",
+    "Databases",
+];
 ---
 
-<section class="py-16 md:py-20 bg-secondary rounded-t-lg">
-    <div class="container mx-auto px-6">
-        <h2
-            class="text-3xl md:text-4xl font-bold text-center text-content mb-12"
+<section
+    id="skills"
+    class="border-y border-muted/60"
+    aria-labelledby="skills-heading"
+>
+    <div class="container mx-auto px-6 py-20 sm:py-24 lg:py-28">
+        <div class="mx-auto max-w-3xl text-center">
+            <p
+                class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
+            >
+                Toolkit
+            </p>
+
+            <h2
+                id="skills-heading"
+                class="mt-4 text-3xl font-bold tracking-tight text-content sm:text-4xl"
+            >
+                Technical Skills
+            </h2>
+
+            <p class="mt-4 text-base leading-7 text-accent">
+                Technologies and tools I use to build, analyze, and ship
+                software.
+            </p>
+        </div>
+
+        <div
+            class="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-            My Technical Skills
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {
-                Object.entries(groupedSkills).map(([category, skills]) => (
-                    <div class="bg-surface p-6 rounded-lg border border-muted">
-                        <h3 class="text-xl font-bold text-primary mb-4">
+                categoryOrder.map((category) => (
+                    <div class="rounded-xl border border-muted/60 bg-surface/[0.18] p-6 transition duration-300 hover:border-primary/20">
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-primary">
                             {category}
                         </h3>
-                        <ul class="space-y-2">
-                            {skills.map((skill) => (
-                                <li class="bg-muted text-accent text-sm font-medium px-2 py-1 rounded-full inline-block mx-1">
+
+                        <ul class="mt-5 space-y-3">
+                            {groupedSkills[category].map((skill) => (
+                                <li class="flex items-center gap-3 text-sm text-content">
+                                    <span
+                                        class="size-1.5 shrink-0 rounded-full bg-primary"
+                                        aria-hidden="true"
+                                    />
                                     {skill.name}
                                 </li>
                             ))}

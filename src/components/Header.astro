@@ -1,5 +1,11 @@
 ---
 import DarkModeToggle from "./DarkModeToggle.astro";
+import { Menu, X } from "@lucide/astro";
+
+interface Props {
+    currentPage: string;
+}
+
 const { currentPage } = Astro.props;
 
 const navLinks = [
@@ -8,108 +14,111 @@ const navLinks = [
     { href: "/about", text: "About" },
     { href: "/contact", text: "Contact" },
 ];
+
+const isActive = (href: string) =>
+    currentPage === href || currentPage.startsWith(`${href}/`);
 ---
 
 <header
-    class="bg-background/80 backdrop-blur-lg sticky top-0 z-50 border-b border-muted"
+    class="sticky top-0 z-50 border-b border-muted/60 bg-background/80 backdrop-blur-lg"
 >
-    <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+    <nav
+        class="container mx-auto flex items-center justify-between px-6 py-4"
+        aria-label="Main navigation"
+    >
+        <!-- Logo / Home -->
         <a
             href="/"
-            class="flex items-center text-2xl font-bold text-content hover:text-accent transition"
+            class="group flex items-center text-xl font-bold tracking-tight text-content transition hover:text-primary sm:text-2xl"
+            aria-label="Elshan Huseynov — Home"
         >
-            <div class="bg-primary size-6 mr-3 rounded-md"></div>
-            <p>Elshan Huseynov</p>
+            <span
+                class="mr-3 size-6 rounded-md bg-primary transition duration-300 group-hover:rotate-3 group-hover:scale-105"
+                aria-hidden="true"></span>
+
+            <span>Elshan Huseynov</span>
         </a>
 
-        <div class="hidden md:flex items-center space-x-6">
-            <ul class="flex space-x-6">
+        <!-- Desktop navigation -->
+        <div class="hidden items-center gap-8 md:flex">
+            <ul class="flex items-center gap-6">
                 {
-                    navLinks.map((link) => (
-                        <li>
-                            <a
-                                href={link.href}
-                                class:list={[
-                                    "text-lg text-accent font-semibold hover:text-primary transition",
-                                    {
-                                        "text-primary font-bold":
-                                            currentPage === link.href,
-                                    },
-                                ]}
-                            >
-                                {link.text}
-                            </a>
-                        </li>
-                    ))
+                    navLinks.map((link) => {
+                        const active = isActive(link.href);
+
+                        return (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    aria-current={active ? "page" : undefined}
+                                    class:list={[
+                                        "text-md font-medium transition",
+                                        active
+                                            ? "text-primary"
+                                            : "text-accent hover:text-primary",
+                                    ]}
+                                >
+                                    {link.text}
+                                </a>
+                            </li>
+                        );
+                    })
                 }
             </ul>
+
+            <div class="h-5 w-px bg-muted/60" aria-hidden="true"></div>
+
             <DarkModeToggle />
         </div>
 
-        <div class="md:hidden flex items-center">
+        <!-- Mobile controls -->
+        <div class="flex items-center gap-2 md:hidden">
+            <DarkModeToggle />
+
             <button
                 id="menu-toggle"
-                class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-                aria-label="Toggle menu"
+                type="button"
+                class="rounded-lg p-2 text-content transition hover:bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                aria-label="Open navigation menu"
+                aria-controls="mobile-menu"
                 aria-expanded="false"
             >
-                <svg
-                    id="hamburger-icon"
-                    class="w-6 h-6 text-content"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M4 6h16M4 12h16m-7 6h7"></path></svg
-                >
-                <svg
-                    id="close-icon"
-                    class="w-6 h-6 text-content hidden"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    ><path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M6 18L18 6M6 6l12 12"></path></svg
-                >
+                <Menu id="hamburger-icon" class="size-6" aria-hidden="true" />
+
+                <X id="close-icon" class="hidden size-6" aria-hidden="true" />
             </button>
         </div>
     </nav>
 
+    <!-- Mobile navigation -->
     <div
         id="mobile-menu"
-        class="hidden md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-lg shadow-md"
+        class="hidden border-t border-muted/60 bg-background/95 backdrop-blur-lg md:hidden"
     >
         <div class="container mx-auto px-6 py-8">
-            <ul class="flex flex-col items-center space-y-6">
+            <ul class="flex flex-col gap-6">
                 {
-                    navLinks.map((link) => (
-                        <li>
-                            <a
-                                href={link.href}
-                                class:list={[
-                                    "text-2xl text-accent hover:text-primary transition",
-                                    {
-                                        "text-primary font-bold":
-                                            currentPage === link.href,
-                                    },
-                                ]}
-                            >
-                                {link.text}
-                            </a>
-                        </li>
-                    ))
+                    navLinks.map((link) => {
+                        const active = isActive(link.href);
+
+                        return (
+                            <li>
+                                <a
+                                    href={link.href}
+                                    aria-current={active ? "page" : undefined}
+                                    class:list={[
+                                        "block text-center text-lg font-medium transition",
+                                        active
+                                            ? "text-primary"
+                                            : "text-accent hover:text-primary",
+                                    ]}
+                                >
+                                    {link.text}
+                                </a>
+                            </li>
+                        );
+                    })
                 }
-                <li class="pt-4">
-                    <DarkModeToggle />
-                </li>
             </ul>
         </div>
     </div>
@@ -121,14 +130,41 @@ const navLinks = [
     const hamburgerIcon = document.getElementById("hamburger-icon");
     const closeIcon = document.getElementById("close-icon");
 
-    if (menuToggle && mobileMenu && hamburgerIcon && closeIcon) {
+    if (
+        menuToggle instanceof HTMLButtonElement &&
+        mobileMenu instanceof HTMLElement &&
+        hamburgerIcon instanceof SVGElement &&
+        closeIcon instanceof SVGElement
+    ) {
+        const setMenuState = (open: boolean) => {
+            mobileMenu.classList.toggle("hidden", !open);
+
+            hamburgerIcon.classList.toggle("hidden", open);
+            closeIcon.classList.toggle("hidden", !open);
+
+            menuToggle.setAttribute("aria-expanded", String(open));
+            menuToggle.setAttribute(
+                "aria-label",
+                open ? "Close navigation menu" : "Open navigation menu",
+            );
+        };
+
         menuToggle.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-            hamburgerIcon.classList.toggle("hidden");
-            closeIcon.classList.toggle("hidden");
-            const isExpanded =
-                menuToggle.getAttribute("aria-expanded") === "true";
-            menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+            const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+
+            setMenuState(!isOpen);
+        });
+
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                setMenuState(false);
+            });
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                setMenuState(false);
+            }
         });
     }
 </script>

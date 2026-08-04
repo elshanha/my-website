@@ -1,57 +1,85 @@
 ---
-
+import { Download, ArrowDown } from "@lucide/astro";
 ---
 
-<section class="py-16 md:py-20">
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center">
+<section class="relative overflow-hidden" aria-labelledby="about-heading">
+    <div
+        class="pointer-events-none absolute -right-64 -top-64 -z-10 size-[600px] rounded-full bg-primary/[0.035] blur-3xl"
+        aria-hidden="true"
+    >
+    </div>
+
+    <div
+        class="container mx-auto grid items-center gap-12 px-6 py-20 sm:py-24 md:grid-cols-5 md:gap-16 lg:py-32"
+    >
         <div class="md:col-span-2">
-            <img
-                src="/images/profile.jpg"
-                alt="Your Name"
-                class="rounded-lg shadow-lg w-full h-auto duration-300 ease-out hover:scale-101"
-            />
+            <div class="mx-auto max-w-sm md:mx-0">
+                <div
+                    class="overflow-hidden rounded-2xl border border-muted/60 bg-surface/[0.18] p-2"
+                >
+                    <img
+                        src="/images/profile.jpg"
+                        alt="Portrait of Elshan Huseynov"
+                        width="600"
+                        height="600"
+                        class="aspect-square w-full rounded-xl object-cover transition duration-500 hover:scale-[1.015]"
+                    />
+                </div>
+            </div>
         </div>
+
         <div class="md:col-span-3">
-            <h1
-                class="text-4xl md:text-5xl font-bold text-content leading-tight"
+            <p
+                class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
             >
-                A Bit About Me
-            </h1>
-            <p class="mt-4 text-tertiary text-lg">
-                Hello! I'm a developer and analyst with a passion for building
-                clean, efficient solutions. From crafting mobile apps to
-                uncovering stories in data, I love the process of turning
-                complex problems into elegant user experiences.
-            </p>
-            <p class="mt-4 text-tertiary text-lg">
-                This website is my digital garden—a place to showcase my work,
-                share what I'm learning, and document my journey in the world of
-                technology.
-            </p>
-            <p class="mt-4 text-tertiary text-lg">
-                You can download my resume as well.
+                About me
             </p>
 
-            <div class="mt-12">
+            <h1
+                id="about-heading"
+                class="mt-5 text-4xl font-bold leading-tight tracking-[-0.04em] text-content sm:text-5xl"
+            >
+                A bit about me.
+            </h1>
+
+            <div
+                class="mt-7 max-w-2xl space-y-5 text-base leading-8 text-accent sm:text-lg"
+            >
+                <p>
+                    Hello! I'm a developer and analyst with a passion for
+                    building clean, efficient solutions. From crafting mobile
+                    applications to uncovering stories in data, I enjoy turning
+                    complex problems into useful experiences.
+                </p>
+
+                <p>
+                    This website is my digital garden—a place to showcase my
+                    work, share what I'm learning, and document my journey
+                    through technology.
+                </p>
+
+                <p>
+                    You can also download my resume for a more concise overview
+                    of my professional background.
+                </p>
+            </div>
+
+            <div class="mt-10 flex flex-wrap items-center gap-5">
                 <a
                     href="/Elshan's-Resume.pdf"
-                    download="/Elshan's-Resume.pdf"
-                    class="inline-flex items-center gap-2 border border-primary text-primary font-bold py-2 px-6 rounded-full hover:bg-primary hover:text-white transition duration-300"
+                    download
+                    class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-background transition duration-300 hover:-translate-y-0.5 hover:opacity-90"
                 >
-                    <svg
-                        class="w-5 h-5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                        xmlns="http://www.w3.org/2000/svg"
-                        ><path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                        ></path></svg
-                    >
-                    <span>Download Resume</span>
+                    <Download class="size-4" />
+                    Download Resume
+                </a>
+
+                <a
+                    href="#skills"
+                    class="inline-flex items-center gap-2 text-sm font-medium text-accent transition hover:text-primary"
+                >
+                    Explore my skills
+                    <ArrowDown class="size-4" />
                 </a>
             </div>
         </div>

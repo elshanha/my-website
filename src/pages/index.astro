@@ -1,13 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import FeaturedProjects from "../components/FeaturedProjects.astro";
+import WhatIDo from "../components/WhatIDo.astro";
 import LatestPosts from "../components/LatestPosts.astro";
+import FeaturedProjects from "../components/FeaturedProjects.astro";
 ---
 
 <BaseLayout>
     <Hero />
-    <LatestPosts />
-    <hr class="h-px my-8 bg-tertiary border-0" />
-    <FeaturedProjects />
+    <WhatIDo />
+    <section class="container mx-auto px-6">
+        <LatestPosts />
+        <FeaturedProjects />
+    </section>
 </BaseLayout>

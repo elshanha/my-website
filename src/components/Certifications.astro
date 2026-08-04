@@ -1,39 +1,67 @@
 ---
+import { ExternalLink } from "@lucide/astro";
 import { certifications } from "../data/certifications";
 ---
 
-<section class="py-16 md:py-20 bg-secondary rounded-b-lg">
-    <div class="container mx-auto px-6">
-        <h2
-            class="text-3xl md:text-4xl font-bold text-center text-content mb-12"
-        >
-            Industry Certifications
-        </h2>
+<section aria-labelledby="certifications-heading">
+    <div class="container mx-auto px-6 py-20 sm:py-24 lg:py-28">
+        <div class="mx-auto max-w-3xl text-center">
+            <p
+                class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
+            >
+                Credentials
+            </p>
+
+            <h2
+                id="certifications-heading"
+                class="mt-4 text-3xl font-bold tracking-tight text-content sm:text-4xl"
+            >
+                Industry Certifications
+            </h2>
+        </div>
+
         <div
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-4xl mx-auto"
+            class="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
             {
                 certifications.map((cert) => (
                     <a
                         href={cert.certUrl}
-                        class="bg-surface p-6 rounded-lg border border-muted text-center transform transition-all duration-300 hover:shadow-lg hover:border-primary/50 hover:-translate-y-1"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group flex flex-col rounded-xl border border-muted/60 bg-surface/[0.18] p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-surface/[0.35]"
                     >
-                        <div class="flex justify-center mb-4">
+                        <div class="flex h-28 items-center justify-center">
                             <img
                                 src={cert.logoUrl}
-                                alt={`${cert.issuer} logo`}
-                                class="h-22 w-auto"
+                                alt={`${cert.name} certification badge`}
+                                width="120"
+                                height="120"
+                                loading="lazy"
+                                class="max-h-24 w-auto object-contain transition duration-300 group-hover:scale-105"
                             />
                         </div>
-                        <p class="text-xl font-bold text-primary">
-                            {cert.acronym}
-                        </p>
-                        <h3 class="mt-2 font-semibold text-content">
-                            {cert.name}
-                        </h3>
-                        <p class="mt-1 text-sm text-tertiary">
-                            Issued by {cert.issuer}
-                        </p>
+
+                        <div class="mt-6 flex items-start justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-primary">
+                                    {cert.acronym}
+                                </p>
+
+                                <h3 class="mt-2 text-base font-semibold leading-6 text-content">
+                                    {cert.name}
+                                </h3>
+
+                                <p class="mt-2 text-sm text-tertiary">
+                                    {cert.issuer}
+                                </p>
+                            </div>
+
+                            <ExternalLink
+                                class="mt-1 size-4 shrink-0 text-tertiary transition group-hover:text-primary"
+                                aria-hidden="true"
+                            />
+                        </div>
                     </a>
                 ))
             }

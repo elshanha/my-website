@@ -1,34 +1,51 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogPostPreviewCard from "../components/BlogPostPreviewCard.astro";
-const allPosts = Object.values(
-  import.meta.glob("./blog/*.md", { eager: true }),
-);
-
-const sortedPosts = allPosts.sort(
-  (a: any, b: any) =>
-    new Date(b.frontmatter.pubDate).valueOf() -
-    new Date(a.frontmatter.pubDate).valueOf(),
-);
+import { blogPosts } from "../data/blog";
 ---
 
-<BaseLayout pageTitle="My Blog">
-  <section class="py-16 md:py-20">
-    <div class="container mx-auto px-6">
-      <h1
-        class="text-4xl md:text-5xl font-bold text-center text-gray-900 dark:text-white mb-16"
-      >
-        Thoughts & Stories
-      </h1>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {
-          sortedPosts.map((post: any) => (
-            <BlogPostPreviewCard post={post} />
-          ))
-        }
+<BaseLayout
+  pageTitle="Blog"
+  description="Articles, notes, and ideas from Elshan Huseynov."
+>
+  <section
+    class="relative isolate overflow-hidden bg-background"
+    aria-labelledby="blog-heading"
+  >
+    <div
+      class="pointer-events-none absolute -right-64 -top-64 -z-10 size-[600px] rounded-full bg-primary/[0.035] blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="container mx-auto px-6 py-20 sm:py-24 lg:py-32">
+      <!-- Header -->
+      <div class="mx-auto max-w-3xl text-center">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
+        >
+          Blog
+        </p>
+
+        <h1
+          id="blog-heading"
+          class="mt-5 text-4xl font-bold tracking-[-0.04em] text-content sm:text-5xl md:text-6xl"
+        >
+          Thoughts &amp; Stories.
+        </h1>
+
+        <p
+          class="mx-auto mt-6 max-w-2xl text-base leading-8 text-accent sm:text-lg"
+        >
+          Notes on software development, machine learning, data, technology, and
+          things I'm learning along the way.
+        </p>
+      </div>
+
+      <!-- Posts -->
+      <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {blogPosts.map((post) => <BlogPostPreviewCard post={post} />)}
       </div>
     </div>
   </section>
 </BaseLayout>
-
-

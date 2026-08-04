@@ -4,36 +4,54 @@ import AboutIntro from "../components/AboutIntro.astro";
 import AboutSkills from "../components/AboutSkills.astro";
 import AboutTimeline from "../components/AboutTimeline.astro";
 import Certifications from "../components/Certifications.astro";
-import { experience } from "../data/timeline";
-import { education } from "../data/timeline";
+import { experience, education } from "../data/timeline";
 ---
 
-<BaseLayout pageTitle="About Me">
-  <div class="container mx-auto px-6">
+<BaseLayout
+  pageTitle="About"
+  description="Learn more about Elshan Huseynov, his technical background, skills, experience, education, and certifications."
+>
+  <div>
     <AboutIntro />
+
+    <AboutSkills />
+
+    <Certifications />
+
+    <AboutTimeline title="Work Experience" items={experience} />
+
+    <AboutTimeline title="Education" items={education} />
+
+    <section
+      class="border-t border-muted/60"
+      aria-labelledby="collaborate-heading"
+    >
+      <div class="container mx-auto px-6 py-24 text-center sm:py-28">
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.3em] text-primary"
+        >
+          Let's work together
+        </p>
+
+        <h2
+          id="collaborate-heading"
+          class="mt-5 text-3xl font-bold tracking-tight text-content sm:text-4xl"
+        >
+          Interested in collaborating?
+        </h2>
+
+        <p class="mx-auto mt-5 max-w-xl text-base leading-7 text-accent">
+          I'm always open to interesting projects, new opportunities, and
+          conversations about technology.
+        </p>
+
+        <a
+          href="/contact"
+          class="mt-8 inline-flex items-center rounded-full bg-primary px-7 py-3 text-sm font-semibold text-background transition duration-300 hover:-translate-y-0.5 hover:opacity-90"
+        >
+          Get in touch
+        </a>
+      </div>
+    </section>
   </div>
-
-  <AboutSkills />
-  <Certifications />
-  <AboutTimeline title="Work Experience" items={experience} />
-
-  <AboutTimeline title="Education" items={education} />
-
-  <section class="py-20 text-center">
-    <h2 class="text-3xl font-bold text-content">
-      Interested in collaborating?
-    </h2>
-    <p class="mt-4 text-lg text-tertiary max-w-xl mx-auto">
-      I'm always open to new opportunities and interesting projects. Feel free
-      to connect with me.
-    </p>
-    <div class="mt-8">
-      <a
-        href="/contact"
-        class="bg-primary text-white font-bold py-3 px-8 rounded-full hover:opacity-90 transition-opacity"
-      >
-        Get In Touch
-      </a>
-    </div>
-  </section>
 </BaseLayout>
