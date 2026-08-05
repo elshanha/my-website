@@ -24,7 +24,7 @@ const services = [
 ---
 
 <section
-    class="relative bg-background px-6 pb-24 pt-4 sm:pb-28 lg:pb-32"
+    class="relative bg-background px-6 py-12 sm:py-14 lg:py-18"
     aria-labelledby="what-i-do-heading"
 >
     <div class="container mx-auto">
@@ -41,7 +41,7 @@ const services = [
             <span class="h-px w-7 bg-muted" aria-hidden="true"></span>
         </div>
 
-        <div class="grid gap-4 md:grid-cols-3">
+        <div class="grid gap-4 px-6 md:grid-cols-3">
             {
                 services.map(({ title, description, icon: Icon }) => (
                     <article class="group relative rounded-xl border border-muted/60 bg-surface/[0.18] p-6 transition duration-300 hover:-translate-y-1 hover:border-primary/20 hover:bg-surface/[0.35]">
