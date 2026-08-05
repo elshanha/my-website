@@ -20,10 +20,7 @@ SSH sistemlərə remote qoşulmaq üçün geniş şəkildə istifadə olunan bir
 
 Oxumaq üçün linklər:
 
-https://www.openwall.com/lists/oss-security/2024/03/29/4
-
-https://www.wired.com/story/xz-backdoor-everything-you-need-to-know/
-
-https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users
-
-https://mastodon.social/@AndresFreundTec/112180406142695845
+- https://www.openwall.com/lists/oss-security/2024/03/29/4
+- https://www.wired.com/story/xz-backdoor-everything-you-need-to-know/
+- https://www.redhat.com/en/blog/urgent-security-alert-fedora-41-and-rawhide-users
+- https://mastodon.social/@AndresFreundTec/112180406142695845

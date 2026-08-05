@@ -32,5 +32,4 @@ Bu model həm də digər telefondakı süni zəka ilə də söhbət edə, dostla
 Necə deyərlər, Turinq testi bir kənara Turinqin özü belə artıq kimin süni kimin həqiqi zəkaya sahib olduğunu deyə bilməzdi.
 
 - https://twitter.com/sama/status/1790075827666796666
-
 - https://openai.com/index/hello-gpt-4o/
